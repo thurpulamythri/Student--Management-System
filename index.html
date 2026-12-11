@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f4f4f4; }
+        h1 { color: #333; text-align: center; }
+        .box { background: white; padding: 20px; border-radius: 10px; max-width: 600px; margin: auto; }
+        input { width: 95%; padding: 10px; margin: 5px 0; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #4CAF50; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Student Management System</h1>
+    <div class="box">
+        <h3>Add Student</h3>
+        <input id="name" placeholder="Name" />
+        <input id="email" placeholder="Email" />
+        <input id="course" placeholder="Course" />
+        <button onclick="addStudent()">Add Student</button>
+    </div>
+
+    <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Course</th></tr></thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+
+    <script>
+    async function loadStudents() {
+        let res = await fetch('http://localhost:8080/students');
+        let data = await res.text();
+        console.log(data);
+    }
+
+    async function addStudent() {
+        let name = document.getElementById('name').value;
+        let email = document.getElementById('email').value;
+        let course = document.getElementById('course').value;
+
+        // 1. Frontend table lo chupinchu
+        let table = document.getElementById('studentTable');
+        table.innerHTML += `<tr><td>${name}</td><td>${email}</td><td>${course}</td></tr>`;
+
+        // 2. Backend ki pampu
+        await fetch('http://localhost:8080/students', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({name: name, email: email, course: course})
+        });
+        alert("Backend lo Save Ayipoyindi!");
+    }
+    loadStudents();
+</script>
+</body>
+</html>
